@@ -44,7 +44,7 @@ h1{white-space:nowrap;margin:0;font:800 clamp(38px,6.6vw,80px)/1 var(--disp);let
 .card .pic{box-shadow:0 10px 22px rgba(14,60,120,.34)}
 .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .pic .alt{position:absolute;inset:0;padding:12px;display:grid;place-items:center;text-align:center;color:#fff;font:700 18px/1.15 var(--disp)}
-.cap{display:block;padding-top:9px;font-weight:700;line-height:1.25}
+.cap{display:block;overflow-wrap:break-word;padding-top:9px;font-weight:700;line-height:1.25}
 .cap small{display:block;font-size:14px;font-weight:500}
 .note{display:block;font-size:15px;line-height:1.35;margin-top:3px}
 .top>:nth-child(1) .cap{font:800 28px/1.15 var(--disp)}.top>:nth-child(1) .cap small{font:500 16px/1.4 "Albert Sans",sans-serif}.top>:nth-child(1) .note{font-size:16px}
@@ -284,12 +284,13 @@ function shelve(who, id) { const p = take(who, id); L(who).bench.unshift(p); com
 /* ---------- drawing ---------- */
 function picture(e, big) {
   const p = el('span', 'pic');
-  const alt = el('span', 'alt', e.title); p.append(alt);
+  const alt = el('span', 'alt', soft(e.title)); p.append(alt);
   const own = state.stills[e.id], srcs = [own, big ? e.lg : e.sm, big ? e.sm : ''].filter((u) => /^https:\/\//.test(u || ''));
   if (srcs.length) { const im = new Image(); im.alt = ''; im.loading = 'lazy'; im.draggable = false; im.onload = () => { alt.hidden = true; }; im.onerror = () => { srcs.shift(); srcs.length ? (im.src = srcs[0]) : im.remove(); }; im.src = srcs[0]; p.append(im); }
   return p;
 }
-const caption = (e) => { const c = el('span', 'cap', e.title); c.append(el('small', '', `Season\u00a0${e.s}, episode\u00a0${e.n}`)); return c; };
+const soft = (t) => t.replace(/Nahasapeemapetilon/g, 'Nahasa\u00adpeema\u00adpetilon'); // places for the longest name to break
+const caption = (e) => { const c = el('span', 'cap', soft(e.title)); c.append(el('small', '', `Season\u00a0${e.s}, episode\u00a0${e.n}`)); return c; };
 const rankCloud = (n) => el('span', 'rank', n);
 function card(who, p, i, big) {
   const e = byId.get(p.id) || { id: p.id, title: 'Episode ' + p.id, s: p.id.split('x')[0], n: p.id.split('x')[1], sm: '', lg: '' };
@@ -349,7 +350,7 @@ function draw() {
 /* ---------- one episode ---------- */
 function show(e) {
   const d = $('dlg'), ahead = e.i > seenTo(), keep = d.scrollTop; d.textContent = '';
-  const body = el('div', 'body'), h = el('h2', '', e.title); h.id = 'dTitle';
+  const body = el('div', 'body'), h = el('h2', '', soft(e.title)); h.id = 'dTitle';
   body.append(h, el('p', '', `Season ${e.s}, episode ${e.n}` + (e.date ? `. First shown ${new Date(e.date + 'T12:00').toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' })}.` : '')));
   if (e.text) { const p = el('p', '', e.text); if (ahead) { const b = btn('Show the plot', () => b.replaceWith(p)); b.style.marginTop = '12px'; body.append(b); } else body.append(p); }
   if (!editing) for (const [who, name] of PEOPLE) { const p = pickOf(who, e.id); if (p?.note) body.append(el('p', '', `${name}: ${p.note}`)); }
