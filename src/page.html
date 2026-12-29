@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Simpsons, our top tens</title>
+<meta name="description" content="Our favourite episodes of The Simpsons, ten each, and how far through the series we are.">
+<style>
+/*FONTS*/
+/*SKY*/
+:root{--ink:#13224a;--blue:#0b4fb3;--here:#c3261f;--disp:"Grandstander",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{background:#4aa3ec}
+body{margin:0;color:var(--ink);font:450 16px/1.5 "Albert Sans",system-ui,sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:4px}
+/* sky */
+.sky{position:fixed;inset:0;z-index:-1;overflow:hidden;background:var(--sky) center/100% 100%}
+.sky i{position:absolute;left:0;background-repeat:no-repeat;background-size:100% 100%;animation:drift var(--d) linear infinite;animation-delay:var(--at);will-change:transform}
+.sky i:nth-child(1){--d:340s;--at:-60s;top:2%;width:max(46vw,430px);aspect-ratio:1232/220;background-image:var(--k1)}
+.sky i:nth-child(2){--d:250s;--at:-190s;top:17%;width:max(62vw,560px);aspect-ratio:1452/220;background-image:var(--k2)}
+.sky i:nth-child(3){--d:420s;--at:-330s;top:11%;width:max(30vw,300px);aspect-ratio:960/150;background-image:var(--k3)}
+.sky i:nth-child(4){--d:230s;--at:-40s;top:60%;width:max(74vw,640px);aspect-ratio:1700/250;background-image:var(--k4)}
+.sky i:nth-child(5){--d:300s;--at:-205s;top:80%;width:max(50vw,440px);aspect-ratio:1232/220;background-image:var(--k1)}
+.sky i:nth-child(6){--d:390s;--at:-130s;top:42%;width:max(34vw,320px);aspect-ratio:960/150;background-image:var(--k3)}
+@keyframes drift{from{transform:translateX(min(-76vw,-650px))}to{transform:translateX(102vw)}}
+@media(prefers-reduced-motion:reduce){.sky i{animation-play-state:paused}}
+.wrap{max-width:1240px;margin:0 auto;padding:26px 28px 70px}
+/* heading */
+.hero{width:min(940px,100%);margin:0 auto;aspect-ratio:1470/420;background:var(--hero) center/100% 100% no-repeat;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4% 14% 3%}
+h1{white-space:nowrap;margin:0;font:800 clamp(38px,6.6vw,80px)/1 var(--disp);letter-spacing:-.02em}
+.intro{text-wrap:balance;margin:6px 0 0;max-width:36ch;font-size:clamp(15px,1.7vw,19px);line-height:1.35}
+.hint{margin:18px auto 0;max-width:56ch;text-align:center;font-weight:550}
+/* top ten */
+.lists{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:26px;align-items:start}
+.list{min-width:0}
+.list>h2{margin:0;font:800 clamp(32px,4vw,46px)/1 var(--disp);letter-spacing:-.02em}
+.top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 20px;padding-top:44px}
+.top>:nth-child(1){grid-column:1/-1}
+.card,.tile{position:relative;display:flex;flex-direction:column;background:none;border:0;padding:0;text-align:left;min-width:0;width:100%}
+.editing .card{cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.pic{position:relative;display:block;width:100%;aspect-ratio:16/10;background:#2b6cb8;overflow:hidden;border-radius:6px}
+.card .pic{box-shadow:0 10px 22px rgba(14,60,120,.34)}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pic .alt{position:absolute;inset:0;padding:12px;display:grid;place-items:center;text-align:center;color:#fff;font:700 18px/1.15 var(--disp)}
+.cap{display:block;padding-top:9px;font-weight:700;line-height:1.25}
+.cap small{display:block;font-size:14px;font-weight:500}
+.note{display:block;font-size:15px;line-height:1.35;margin-top:3px}
+.top>:nth-child(1) .cap{font:800 28px/1.15 var(--disp)}.top>:nth-child(1) .cap small{font:500 16px/1.4 "Albert Sans",sans-serif}.top>:nth-child(1) .note{font-size:16px}
+.rank{position:absolute;z-index:2;left:-24px;top:-26px;width:104px;height:56px;background:var(--puff) center/100% 100% no-repeat;display:grid;place-items:center;padding:7px 0 0;font:800 25px/1 var(--disp);filter:drop-shadow(0 3px 4px rgba(14,60,120,.28))}
+.top>:nth-child(1) .rank{width:200px;height:100px;left:-36px;top:-52px;font-size:46px;padding-top:12px}
+.slot{position:relative;aspect-ratio:16/10;border-radius:6px;background:rgba(255,255,255,.3);border:2px dashed rgba(255,255,255,.95)}
+.lifted{opacity:.3}.over{outline:4px solid var(--ink);outline-offset:6px;border-radius:6px}
+.ghost{position:fixed;z-index:9;margin:0;pointer-events:none}.ghost .pic{flex:none;height:var(--w);aspect-ratio:auto}.ghost .rank{visibility:hidden}
+.bench{margin-top:44px}
+.bench h3{margin:0 0 12px;font:800 24px/1.1 var(--disp)}
+.benchrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:16px;min-height:60px}
+.benchrow .cap{font-size:14.5px}.benchrow .rank,.benchrow .note{display:none}
+/* episodes */
+.eps{margin-top:84px}
+.bar{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;justify-content:space-between}
+h2.big{font:800 clamp(38px,5vw,60px)/1 var(--disp);letter-spacing:-.02em;margin:0}
+.find{display:grid;gap:4px;font-weight:650}
+.find input{width:min(300px,82vw);padding:10px 14px;border:0;border-radius:6px;background:#fff;font-weight:450}
+.seasons{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 26px}
+.seasons button{min-width:42px;height:42px;padding:0 6px;border:0;border-radius:6px;background:#fff;font-weight:700;font-variant-numeric:tabular-nums}
+.seasons button.ahead{background:#a9d5f6}
+.seasons button[aria-pressed=true]{background:var(--ink);color:#fff}
+#wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:26px 18px}
+.ranks{position:absolute;z-index:2;right:6px;top:6px;display:grid;gap:4px;justify-items:end}
+.ranks b{background:#fff;border-radius:6px;padding:3px 9px;font-size:14px;line-height:1.3;font-weight:700;box-shadow:0 2px 5px rgba(14,60,120,.3)}
+.both{display:block;line-height:1.35;font-size:14px;font-weight:700;color:var(--ink)}
+.tile.ahead .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.62),rgba(255,255,255,.86))}
+.tile.ahead .alt{color:var(--ink);z-index:1}
+.tile.here .pic{outline:5px solid var(--here)}
+.tile .flag{position:absolute;z-index:2;left:0;bottom:auto;top:0;background:var(--here);color:#fff;font-weight:650;padding:3px 11px 4px;border-radius:6px 0 6px 0;font-size:14px}
+.tile>.open{border:0;padding:0;background:none;text-align:left;width:100%;position:relative;display:flex;flex-direction:column;justify-content:flex-start;flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips button{border:0;border-radius:6px;background:#d3e9fb;padding:6px 12px;font-size:14px;font-weight:650;min-height:34px}
+.chips button.in{background:var(--ink);color:#fff}
+.better{background:#fff;border-radius:8px;padding:16px 18px;margin:0 0 26px;display:flex;flex-wrap:wrap;gap:12px 16px;align-items:end}
+.better p{margin:0;flex:1 1 100%}.better label{display:grid;gap:4px;font-weight:650;flex:0 1 340px}
+.better input{width:100%;padding:9px 11px;border:2px solid #9cc3e4;border-radius:6px;font-weight:450}
+.turn{margin-top:28px;justify-content:space-between}.turn .btn{background:#fff}
+.msg{grid-column:1/-1;background:#fff;padding:26px;border-radius:6px;margin:0}
+/* dialog */
+dialog{border:0;padding:0;border-radius:10px;width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 24px);color:var(--ink);background:#fff;box-shadow:0 24px 60px rgba(10,40,90,.45)}
+dialog::backdrop{background:rgba(74,150,220,.72)}
+dialog .pic{aspect-ratio:16/9;background:var(--ink);border-radius:0}dialog .pic img{object-fit:contain}
+.body{padding:20px 24px 26px}
+.body h2{margin:0;font:800 32px/1.1 var(--disp)}
+.body p{margin:8px 0 0;max-width:66ch}
+.tools{margin-top:20px;display:grid;gap:18px}
+.person{padding-top:16px;border-top:2px solid #d8ebfb}.person .row,.person label{margin-top:10px}
+.tools h3{margin:0 0 8px;font-size:16px}
+.places{display:flex;flex-wrap:wrap;gap:6px}
+.places button{width:44px;height:44px;border:0;background:#d8ebfb;border-radius:6px;font:800 19px/1 var(--disp);padding-top:4px}
+.places button[aria-pressed=true]{background:var(--ink);color:#fff}
+.btn{border:0;background:#d8ebfb;border-radius:6px;padding:10px 15px;font-weight:650}
+.save .btn{background:#fff}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.tools label{display:grid;gap:5px;font-weight:650}
+.tools textarea,.tools input{width:100%;padding:9px 11px;border:2px solid #9cc3e4;border-radius:6px;font-weight:450;resize:vertical}
+.x{position:absolute;right:12px;top:12px;z-index:3;background:#fff;border:0;border-radius:6px;padding:7px 13px;font-weight:650}
+.dock{position:fixed;z-index:5;left:50%;bottom:16px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);background:#fff;border-radius:10px;padding:12px 14px 12px 18px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;box-shadow:0 10px 30px rgba(10,40,90,.4)}
+.dock p{margin:0;max-width:56ch}.dock label{display:grid;gap:3px;font-weight:650;flex:1 1 260px}.dock input{width:100%;padding:9px 11px;border:2px solid #9cc3e4;border-radius:6px;font-weight:450}
+.btn.go{background:var(--ink);color:#fff}.btn:disabled{opacity:.6;cursor:default}
+body.editing{padding-bottom:84px}
+.save{margin-top:56px}
+.save p{max-width:70ch;margin:0 0 12px}
+footer{margin-top:32px;font-size:15px}
+a{color:inherit}
+[hidden]{display:none!important}
+@media(max-width:820px){
+ .wrap{padding:14px 18px 48px}.hero{width:calc(100% + 36px);margin:0 -18px;aspect-ratio:1000/460;padding:4% 13% 5%}
+ .intro{font-size:14.5px;margin-top:2px}
+ .lists{grid-template-columns:minmax(0,1fr);gap:52px}.top{gap:26px 14px}
+ .top>:nth-child(1) .rank{left:-18px;width:160px;height:80px;font-size:36px;top:-42px}
+ .top>:nth-child(n+2) .both{font-size:12.5px}.top>:nth-child(n+2) .alt{font-size:13px;padding:14px 6px 4px}
+ .top>:nth-child(n+2) .rank{width:78px;height:43px;font-size:18px;left:-13px;top:-22px;padding-top:6px}
+ .top>:nth-child(n+2) .cap{font-size:13.5px;overflow-wrap:break-word}.top>:nth-child(n+2) .cap small,.top>:nth-child(n+2) .note{font-size:12.5px}
+ #wall{grid-template-columns:1fr 1fr;gap:22px 14px}.eps{margin-top:60px}
+}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="wrap">
+<main>
+ <section id="list" aria-label="Our top tens">
+  <header class="hero"><h1>Our top tens</h1><p class="intro" id="intro">We're watching every episode of The Simpsons, in order.</p></header>
+  <p class="hint" id="hint" hidden>Press + under any episode to add it. It joins the end of the list, or “Also considered” once you have ten. Drag a picture onto a place and it takes that number; on a phone, press and hold first.</p>
+  <div class="lists" id="lists"></div>
+ </section>
+ <section class="eps">
+  <div class="bar"><h2 class="big" id="heading">Season 12</h2><label class="find">Find an episode<input id="q" type="search" autocomplete="off"></label></div>
+  <nav class="seasons" id="seasons" aria-label="Seasons"></nav>
+  <form class="better" id="better" hidden>
+   <p id="betterMsg"></p>
+   <label id="keyBox">TMDB key<input id="key" type="password" autocomplete="off" spellcheck="false"></label>
+   <button class="btn" id="tmdb">Fetch TMDB pictures</button>
+  </form>
+  <div id="wall"><p class="msg">Fetching the episodes.</p></div>
+  <div class="row turn" id="turn"></div>
+ </section>
+<section class="save" id="save" hidden>
+  <div class="row"><button class="btn" id="refresh" hidden>Check TMDB for new episodes</button><button class="btn" id="dlList">Download list.json</button><button class="btn" id="dlEps" hidden>Download episodes.json</button></div>
+ </section>
+</main>
+<footer id="credit"></footer>
+</div>
+<form class="dock" id="dock" hidden>
+ <p id="dockMsg" role="status"></p>
+ <label id="tokBox" hidden>GitHub token<input id="tok" type="password" autocomplete="off" spellcheck="false"></label>
+ <button class="btn go" id="saveBtn">Save to the site</button>
+</form>
+<dialog id="dlg" aria-labelledby="dTitle"></dialog>
+<script>
+(() => {
+'use strict';
+const TVMAZE = 'https://api.tvmaze.com/shows/83/episodes', TMDB = 'https://api.themoviedb.org/3/tv/456', IMG = 'https://image.tmdb.org/t/p/';
+const TMDB_KEY = 'vcr.tmdbKey'; // saved by the Viewings VCR; same browser, same domain
+const REPO = 'niddy1/simpsons', GH_KEYS = ['simpsons.githubToken', 'vcr.githubToken']; // the VCR's token serves too, if it is allowed this repository
+const PEOPLE = [['ian', 'Ian'], ['anita', 'Anita']]; // key in list.json, name on the page
+const $ = (id) => document.getElementById(id);
+const store = { get(k){try{return localStorage.getItem(k)}catch{return null}}, set(k,v){try{localStorage.setItem(k,v)}catch{}} };
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+const btn = (text, fn, cls='btn') => { const b = el('button', cls, text); b.type = 'button'; b.onclick = fn; return b; };
+let blocked = false; addEventListener('securitypolicyviolation', () => { blocked = true; });
+const PREVIEW = 'This preview is not allowed to contact other sites. Download the file and open it in Chrome or Safari, where the address bar starts with file://';
+const getJSON = async (u, o) => { const r = await fetch(u, o); if (!r.ok) throw new Error(r.status); return r.json(); };
+
+let eps = [], byId = new Map(), source = '', editing = false, season = 12;
+const clean = (d) => ({ lists: Object.fromEntries(PEOPLE.map(([k], i) => { const l = d.lists ? d.lists[k] : i ? null : d; return [k, { top: l?.top || [], bench: l?.bench || [] }]; })), upTo: d.upTo || '12x1', stills: d.stills || {}, updated: d.updated || 0 });
+let state = clean({});
+
+
+/* ---------- episodes ---------- */
+const today = new Date().toISOString().slice(0, 10);
+const plain = (html) => new DOMParser().parseFromString(html || '', 'text/html').body.textContent.trim();
+const fromMaze = (a) => a.filter((e) => e.number && e.airdate).map((e) => ({ id: `${e.season}x${e.number}`, s: e.season, n: e.number, title: e.name, date: e.airdate, text: plain(e.summary), sm: e.image?.medium || '', lg: e.image?.original || '' }));
+const fromTmdb = (a) => a.filter((e) => e.air_date).map((e) => ({ id: `${e.season_number}x${e.episode_number}`, s: e.season_number, n: e.episode_number, title: e.name, date: e.air_date, text: e.overview || '', sm: e.still_path ? IMG + 'w300' + e.still_path : '', lg: e.still_path ? IMG + 'original' + e.still_path : '' }));
+function setEpisodes(list, src) {
+  eps = list.filter((e) => e.date <= today).sort((a, b) => a.s - b.s || a.n - b.n);
+  eps.forEach((e, i) => { e.i = i; }); byId = new Map(eps.map((e) => [e.id, e])); source = src;
+  const c = $('credit'); c.textContent = '';
+  const a = el('a', '', src === 'tmdb' ? 'TMDB' : 'TVmaze'); a.href = src === 'tmdb' ? 'https://www.themoviedb.org/tv/456-the-simpsons' : 'https://www.tvmaze.com/shows/83/the-simpsons';
+  c.append('Episode details and pictures from ', a, src === 'tmdb' ? '. This product uses the TMDB API but is not endorsed or certified by TMDB.' : ' (CC BY-SA).');
+  if (!editing && tokenNow()) { const ed = el('a', '', 'Edit our lists'); ed.href = '?edit'; c.append(' ', ed); }
+}
+async function loadEpisodes() {
+  try { const d = await getJSON('episodes.json', { cache: 'no-cache' }); return setEpisodes(d.episodes, d.source); } catch {}
+  try { const c = JSON.parse(store.get('simpsons.episodes')); if (c && (c.source === 'tmdb' || Date.now() - c.at < 864e5)) return setEpisodes(c.episodes, c.source); } catch {}
+  const list = fromMaze(await getJSON(TVMAZE));
+  store.set('simpsons.episodes', JSON.stringify({ at: Date.now(), source: 'tvmaze', episodes: list }));
+  setEpisodes(list, 'tvmaze');
+}
+async function fetchTmdb() {
+  blocked = false; const typed = $('key').value.replace(/^\s*(api[_ ]?key\s*[:=]|bearer\s)?/i, '').replace(/[\s"']/g, ''), key = typed || store.get(TMDB_KEY), b = $('tmdb'), say = (t) => { $('betterMsg').textContent = t; };
+  if (!key) { say('Paste your TMDB key first. It is in your TMDB account settings, under API.'); $('key').focus(); return; }
+  b.disabled = true;
+  try {
+    const get = (p) => { const u = new URL(TMDB + p), o = {}; if (key.length > 60) o.headers = { Authorization: 'Bearer ' + key }; else u.searchParams.set('api_key', key); return getJSON(u, o); };
+    const show = await get(''), all = [], ss = show.seasons.filter((s) => s.season_number > 0);
+    for (const s of ss) { b.textContent = `Fetching season ${s.season_number} of ${ss.length}`; all.push(...(await get('/season/' + s.season_number)).episodes); }
+    const list = fromTmdb(all);
+    store.set('simpsons.episodes', JSON.stringify({ at: Date.now(), source: 'tmdb', episodes: list }));
+    if (typed) store.set(TMDB_KEY, typed); $('key').value = '';
+    setEpisodes(list, 'tmdb'); epsDirty = !!base; season = season && eps.some((x) => x.s === season) ? season : 1; draw();
+  } catch (e) { $('keyBox').hidden = false; await new Promise((ok) => setTimeout(ok, 50));
+    say(blocked || window !== top ? PREVIEW : e.message === '401' ? 'TMDB refused that key. Check it and paste it again.' : /^\d+$/.test(e.message) ? `TMDB answered with error ${e.message}. Wait a minute and try again.` : `The browser could not reach TMDB (${e.message}). An ad or privacy blocker can cause this; pause it for this page and try again.`); }
+  b.textContent = 'Fetch TMDB pictures'; b.disabled = false;
+}
+
+/* ---------- list ---------- */
+let base = null, epsDirty = false; // base: the list as last seen on the site
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b), copy = (x) => JSON.parse(JSON.stringify(x));
+// Each part changed here since the last save wins; everything else comes from the site. So one person's save never undoes the other's.
+function merge(b, mine, theirs) {
+  const pick = (m, o, t) => same(m, o) ? t : m, out = copy(theirs);
+  for (const [k] of PEOPLE) out.lists[k] = copy(pick(mine.lists[k], b.lists[k], theirs.lists[k]));
+  out.upTo = pick(mine.upTo, b.upTo, theirs.upTo);
+  for (const id of new Set([...Object.keys(mine.stills), ...Object.keys(b.stills)])) if (mine.stills[id] !== b.stills[id]) { if (mine.stills[id]) out.stills[id] = mine.stills[id]; else delete out.stills[id]; }
+  out.updated = Math.max(mine.updated, theirs.updated); return out;
+}
+const content = (s) => ({ lists: s.lists, upTo: s.upTo, stills: s.stills });
+const unsaved = () => epsDirty || !base || !same(content(state), content(base));
+const remember = () => { store.set('simpsons.list', JSON.stringify(state)); if (base) store.set('simpsons.base', JSON.stringify(base)); };
+const tokenNow = () => GH_KEYS.map((k) => store.get(k)).find(Boolean) || '';
+async function gh(token, path, opts = {}) {
+  const res = await fetch(`https://api.github.com/repos/${REPO}/contents/${path}`, { cache: 'no-store', ...opts, headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' } });
+  if (!res.ok) throw new Error(res.status); return res.json();
+}
+const unb64 = (s) => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, '')), (c) => c.charCodeAt(0)));
+const b64 = (s) => { let o = ''; for (const c of new TextEncoder().encode(s)) o += String.fromCharCode(c); return btoa(o); };
+async function readList(token) { const f = await gh(token, 'list.json'); return { sha: f.sha, list: clean(JSON.parse(unb64(f.content))) }; }
+async function loadState() {
+  const read = (k) => { try { return clean(JSON.parse(store.get(k))); } catch { return null; } };
+  editing = new URLSearchParams(location.search).has('edit') || location.protocol === 'file:' || window !== top;
+  let live = null; try { live = clean(await getJSON('list.json', { cache: 'no-cache' })); } catch {}
+  if (!editing) { if (live) state = live; return; }
+  if (live && tokenNow()) try { live = (await readList(tokenNow())).list; } catch {} // GitHub itself is fresher than the published page
+  const draft = read('simpsons.list'), was = read('simpsons.base');
+  if (live && was && was.updated > live.updated) live = was; // saved a moment ago, page not republished yet
+  base = live; state = !live ? draft || state : !draft ? copy(live) : was ? merge(was, draft, live) : draft.updated > live.updated ? draft : copy(live);
+  remember();
+}
+async function saveSite() {
+  const typed = $('tok').value.trim(), token = typed || tokenNow(), b = $('saveBtn'), say = (t) => { $('dockMsg').textContent = t; };
+  if (!token) { $('tokBox').hidden = false; say('Paste a GitHub token that may write to ' + REPO + '. It stays in this browser.'); $('tok').focus(); return; }
+  b.disabled = true; say('Saving.');
+  try {
+    for (let go = 0; ; go++) {
+      const now = await readList(token), next = base ? merge(base, state, now.list) : copy(state);
+      if (same(content(next), content(now.list))) { state = next; base = copy(now.list); break; }
+      next.updated = Date.now();
+      try { await gh(token, 'list.json', { method: 'PUT', body: JSON.stringify({ message: 'Update our lists', sha: now.sha, content: b64(JSON.stringify(next, null, 1) + '\n') }) }); state = next; base = copy(next); break; }
+      catch (e) { if (e.message !== '409' || go) throw e; }
+    }
+    if (epsDirty) { const f = await gh(token, 'episodes.json'); await gh(token, 'episodes.json', { method: 'PUT', body: JSON.stringify({ message: 'Refresh the episodes from TMDB', sha: f.sha, content: b64(JSON.stringify({ source, episodes: eps.map(({ i, ...e }) => e) }, null, 1) + '\n') }) }); epsDirty = false; }
+    if (typed) { store.set(GH_KEYS[0], typed); $('tok').value = ''; }
+    remember(); draw(); $('dock').hidden = false; $('tokBox').hidden = true; b.hidden = true; say('Saved. The public page follows in a minute or so.');
+  } catch (e) {
+    $('tokBox').hidden = false; const c = e.message;
+    say(c === '401' ? 'GitHub refused that token. It may have expired.' : c === '403' || c === '404' ? `That token may not write to ${REPO}. On GitHub, give it access to that repository, with Contents set to read and write.` : c === '409' ? 'Someone else was saving at the same moment. Press save again.' : `GitHub could not be reached (${c}). Your changes are still in this browser.`);
+  }
+  b.disabled = false;
+}
+function drawDock() { if (!published()) return; const u = unsaved(); $('dock').hidden = !u; $('saveBtn').hidden = !u; if (u) $('dockMsg').textContent = 'You have changes to save.'; }
+const published = () => editing && !!base;
+function commit() {
+  for (const l of Object.values(state.lists)) while (l.top.length > 10) l.bench.unshift(l.top.pop());
+  state.updated = Date.now(); remember(); draw();
+}
+const seenTo = () => byId.get(state.upTo)?.i ?? -1;
+const L = (who) => state.lists[who];
+const rankOf = (who, id) => L(who).top.findIndex((p) => p.id === id) + 1;
+const pickOf = (who, id) => [...L(who).top, ...L(who).bench].find((p) => p.id === id);
+function take(who, id) { let p = null; for (const k of ['top', 'bench']) { const i = L(who)[k].findIndex((x) => x.id === id); if (i >= 0) p = L(who)[k].splice(i, 1)[0]; } return p || { id, note: '' }; }
+function place(who, id, rank) { const p = take(who, id); L(who).top.splice(rank - 1, 0, p); commit(); }
+function shelve(who, id) { const p = take(who, id); L(who).bench.unshift(p); commit(); }
+
+/* ---------- drawing ---------- */
+function picture(e, big) {
+  const p = el('span', 'pic');
+  const alt = el('span', 'alt', e.title); p.append(alt);
+  const own = state.stills[e.id], srcs = [own, big ? e.lg : e.sm, big ? e.sm : ''].filter((u) => /^https:\/\//.test(u || ''));
+  if (srcs.length) { const im = new Image(); im.alt = ''; im.loading = 'lazy'; im.draggable = false; im.onload = () => { alt.hidden = true; }; im.onerror = () => { srcs.shift(); srcs.length ? (im.src = srcs[0]) : im.remove(); }; im.src = srcs[0]; p.append(im); }
+  return p;
+}
+const caption = (e) => { const c = el('span', 'cap', e.title); c.append(el('small', '', `Season\u00a0${e.s}, episode\u00a0${e.n}`)); return c; };
+const rankCloud = (n) => el('span', 'rank', n);
+function card(who, p, i, big) {
+  const e = byId.get(p.id) || { id: p.id, title: 'Episode ' + p.id, s: p.id.split('x')[0], n: p.id.split('x')[1], sm: '', lg: '' };
+  const c = btn('', () => show(e), 'card'); c.dataset.id = p.id;
+  c.append(rankCloud(i + 1), picture(e, big), caption(e)); if (p.note) c.append(el('span', 'note', p.note));
+  if (big) for (const [k, name] of PEOPLE) if (k !== who && rankOf(k, p.id)) c.append(el('span', 'both', `Also ${name}'s number ${rankOf(k, p.id)}`));
+  return c;
+}
+function drawList() {
+  const root = $('lists'); root.textContent = '';
+  for (const [who, name] of PEOPLE) {
+    const l = L(who), box = el('section', 'list'), top = el('div', 'top'); box.dataset.who = who; box.append(el('h2', '', name), top);
+    l.top.forEach((p, i) => top.append(card(who, p, i, true)));
+    if (editing) for (let i = l.top.length; i < 10; i++) { const s = el('div', 'slot'); s.append(rankCloud(i + 1)); top.append(s); }
+    else if (!l.top.length) top.append(el('p', 'msg', 'Nothing chosen yet.'));
+    if (l.bench.length || (editing && l.top.length)) { const b = el('div', 'bench'), row = el('div', 'benchrow'); l.bench.forEach((p, i) => row.append(card(who, p, i, false))); b.append(el('h3', '', 'Also considered'), row); box.append(b); }
+    root.append(box);
+  }
+}
+function drawWall() {
+  const wall = $('wall'), q = $('q').value.trim().toLowerCase(), upto = seenTo(); wall.textContent = '';
+  const turn = $('turn'); turn.textContent = '';
+  if (!q) for (const s of [season - 1, season + 1]) if (eps.some((e) => e.s === s)) { const b = btn(`Season ${s}`, () => turnTo(s)); if (s > season) b.style.marginLeft = 'auto'; turn.append(b); }
+  const list = q ? eps.filter((e) => e.title.toLowerCase().includes(q)) : eps.filter((e) => e.s === season);
+  $('heading').textContent = q ? `${list.length} ${list.length === 1 ? 'match' : 'matches'}` : `Season ${season}`;
+  $('seasons').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', !q && +b.textContent === season));
+  if (!list.length) { wall.append(el('p', 'msg', 'No episode has that in its title. Try a single word.')); return; }
+  for (const e of list) {
+    const t = el('div', 'tile' + (e.i > upto ? ' ahead' : '') + (e.i === upto ? ' here' : '')), open = btn('', () => show(e), 'open'), ranks = el('span', 'ranks');
+    for (const [k, name] of PEOPLE) if (rankOf(k, e.id)) ranks.append(el('b', '', `${name} ${rankOf(k, e.id)}`));
+    if (e.i === upto) open.append(el('span', 'flag', "We're up to here"));
+    if (ranks.childNodes.length && !editing) open.append(ranks); open.append(picture(e, false), caption(e)); t.append(open);
+    if (editing) { const c = el('div', 'chips'); for (const [k, name] of PEOPLE) { const n = rankOf(k, e.id), has = !!pickOf(k, e.id);
+      const b = btn(n ? `${name} ${n}` : has ? `${name}, considered` : `+ ${name}`, () => { if (has) return show(e); quickAdd(k, e.id); }, has ? 'in' : ''); if (!has) b.setAttribute('aria-label', `Add ${e.title} to ${name}'s list`); c.append(b); } t.append(c); }
+    wall.append(t);
+  }
+}
+function drawBetter() {
+  $('better').hidden = !editing || source === 'tmdb'; $('keyBox').hidden = !!store.get(TMDB_KEY);
+  $('betterMsg').textContent = (source ? 'These pictures come from TVmaze, and many are small. TMDB has sharper ones.' : 'TMDB has the episodes and sharper pictures.') + (store.get(TMDB_KEY) ? '' : ' Your key stays in this browser and is sent only to TMDB.');
+}
+function quickAdd(who, id) { L(who).top.push({ id, note: '' }); commit(); }
+function turnTo(s) { $('q').value = ''; season = s; drawWall(); $('heading').scrollIntoView({ block: 'start' }); }
+function drawSeasons() {
+  const nav = $('seasons'), at = byId.get(state.upTo)?.s ?? 0; nav.textContent = '';
+  for (const s of new Set(eps.map((e) => e.s))) { const b = btn(s, () => { $('q').value = ''; season = s; drawWall(); }, s > at ? 'ahead' : ''); b.setAttribute('aria-label', `Season ${s}`); nav.append(b); }
+}
+function draw() {
+  const n = seenTo() + 1;
+  if (n) $('intro').textContent = `We're watching every episode of The Simpsons, in order. ${n} down, ${eps.length - n} to go.`;
+  document.body.classList.toggle('editing', editing); $('hint').hidden = !editing;
+  drawList(); drawSeasons(); drawWall();
+  $('save').hidden = !editing; drawBetter(); $('dlEps').hidden = source !== 'tmdb';
+  $('refresh').hidden = source !== 'tmdb' || !store.get(TMDB_KEY); drawDock();
+}
+
+/* ---------- one episode ---------- */
+function show(e) {
+  const d = $('dlg'), ahead = e.i > seenTo(), keep = d.scrollTop; d.textContent = '';
+  const body = el('div', 'body'), h = el('h2', '', e.title); h.id = 'dTitle';
+  body.append(h, el('p', '', `Season ${e.s}, episode ${e.n}` + (e.date ? `. First shown ${new Date(e.date + 'T12:00').toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' })}.` : '')));
+  if (e.text) { const p = el('p', '', e.text); if (ahead) { const b = btn('Show the plot', () => b.replaceWith(p)); b.style.marginTop = '12px'; body.append(b); } else body.append(p); }
+  if (!editing) for (const [who, name] of PEOPLE) { const p = pickOf(who, e.id); if (p?.note) body.append(el('p', '', `${name}: ${p.note}`)); }
+  if (editing) {
+    const tools = el('div', 'tools');
+    for (const [who, name] of PEOPLE) {
+      const a = el('div', 'person'), places = el('div', 'places'), r = rankOf(who, e.id), pick = pickOf(who, e.id), row = el('div', 'row');
+      a.append(el('h3', '', r ? `Number ${r} on ${name}'s list. Move it to` : `Put it on ${name}'s list at`));
+      const last = Math.min(10, L(who).top.length + (r ? 0 : 1));
+      for (let i = 1; i <= last; i++) { const b = btn(i, () => { place(who, e.id, i); show(e); }, ''); b.setAttribute('aria-pressed', i === r); places.append(b); }
+      if (!L(who).bench.some((p) => p.id === e.id)) row.append(btn(r ? 'Move to also considered' : 'Add to also considered', () => { shelve(who, e.id); show(e); }));
+      if (pick) row.append(btn('Take it down', () => { take(who, e.id); commit(); show(e); }));
+      a.append(places, row);
+      if (pick) { const l = el('label', '', `Why ${name} picked it`), t = el('textarea'); t.rows = 2; t.value = pick.note || ''; t.onchange = () => { pick.note = t.value.trim(); commit(); }; l.append(t); a.append(l); }
+      tools.append(a);
+    }
+    if (e.i !== seenTo() && e.i != null) { const row = el('div', 'row person'); row.append(btn("We're up to here", () => { state.upTo = e.id; commit(); d.close(); })); tools.append(row); }
+    const l = el('label', '', 'Use a different picture (web address)'), inp = el('input'); inp.type = 'url'; inp.placeholder = 'https://'; inp.value = state.stills[e.id] || '';
+    inp.onchange = () => { const v = inp.value.trim(); if (/^https:\/\//.test(v)) state.stills[e.id] = v; else delete state.stills[e.id]; commit(); }; l.append(inp); tools.append(l);
+    body.append(tools);
+  }
+  d.append(btn('Close', () => d.close(), 'x'), picture(e, true), body); const at = d.open ? keep : 0; if (!d.open) d.showModal(); d.scrollTop = at;
+}
+$('dlg').addEventListener('click', (ev) => { if (ev.target === $('dlg')) $('dlg').close(); });
+$('q').addEventListener('input', drawWall);
+
+/* ---------- dragging ---------- */
+function setupDrag() {
+  let d = null, block = false;
+  const box = $('list');
+  const under = (x, y) => { d.ghost.hidden = true; const n = document.elementFromPoint(x, y); d.ghost.hidden = false; return n?.closest('.top>*, .bench'); };
+  const mark = (n) => { if (d.over === n) return; d.over?.classList.remove('over'); d.over = n; n?.classList.add('over'); };
+  const follow = () => { d.ghost.style.translate = `${d.x - d.x0}px ${d.y - d.y0}px`; mark(under(d.x, d.y)); };
+  const lift = () => {
+    const b = d.card.getBoundingClientRect(); d.on = true; d.ghost = d.card.cloneNode(true); d.ghost.className = 'card ghost'; d.ghost.removeAttribute('data-id');
+    d.ghost.style.cssText += `left:${b.left}px;top:${b.top}px;width:${b.width}px;height:${b.height}px`; d.ghost.style.setProperty('--w', d.card.querySelector('.pic').clientHeight + 'px');
+    document.body.append(d.ghost); d.card.classList.add('lifted'); follow(); scroll();
+  };
+  const scroll = () => { if (!d?.on) return; const m = 70, s = d.y < m ? -(m - d.y) : d.y > innerHeight - m ? d.y - innerHeight + m : 0; if (s) { window.scrollBy(0, s / 5); mark(under(d.x, d.y)); } requestAnimationFrame(scroll); };
+  const end = (drop) => {
+    if (!d) return; clearTimeout(d.timer); const { on, over, card, ghost } = d; if (!on) { d = null; return; }
+    mark(null); ghost.remove(); card.classList.remove('lifted'); d = null; block = true; setTimeout(() => { block = false; }, 60);
+    if (!drop || !over || over === card) return; const id = card.dataset.id, who = over.closest('.list').dataset.who;
+    if (over.classList.contains('bench')) { if (over.contains(card)) return; shelve(who, id); }
+    else place(who, id, [...over.parentNode.children].indexOf(over) + 1);
+  };
+  box.addEventListener('pointerdown', (e) => {
+    const card = e.target.closest('.card'); if (!card || e.button || d) return; const touch = e.pointerType !== 'mouse';
+    d = { card, touch, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, pid: e.pointerId };
+    if (touch) d.timer = setTimeout(() => d && lift(), 260);
+  });
+  addEventListener('pointermove', (e) => {
+    if (!d || e.pointerId !== d.pid) return; d.x = e.clientX; d.y = e.clientY;
+    if (d.on) return follow(); if (Math.hypot(d.x - d.x0, d.y - d.y0) > 7) d.touch ? end(false) : lift();
+  });
+  addEventListener('pointerup', () => end(true)); addEventListener('pointercancel', () => end(false));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') end(false); });
+  addEventListener('touchmove', (e) => { if (d?.on) e.preventDefault(); }, { passive: false });
+  box.addEventListener('contextmenu', (e) => { if (d?.touch) e.preventDefault(); });
+  box.addEventListener('click', (e) => { if (block) { e.stopPropagation(); e.preventDefault(); } }, true);
+}
+function download(name, data) { const a = el('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
+$('dlList').onclick = () => download('list.json', state);
+$('dlEps').onclick = () => download('episodes.json', { source, episodes: eps.map(({ i, ...e }) => e) });
+$('dock').onsubmit = (ev) => { ev.preventDefault(); saveSite(); };
+$('refresh').onclick = async () => { const b = $('refresh'); b.disabled = true; b.textContent = 'Checking TMDB'; await fetchTmdb(); b.disabled = false; b.textContent = epsDirty ? 'Episodes refreshed' : 'TMDB did not answer'; };
+addEventListener('beforeunload', (ev) => { if (published() && epsDirty) ev.preventDefault(); });
+$('better').onsubmit = (ev) => { ev.preventDefault(); fetchTmdb(); };
+
+(async () => {
+  await loadState();
+  try { await loadEpisodes(); } catch { await new Promise((ok) => setTimeout(ok, 50)); if (editing) setupDrag(); document.body.classList.toggle('editing', editing); drawList(); drawBetter(); $('wall').textContent = ''; $('wall').append(el('p', 'msg', blocked || window !== top ? PREVIEW : 'The episode list did not load. Check the connection and reload.')); return; }
+  season = byId.get(state.upTo)?.s ?? 1; draw(); if (editing) setupDrag();
+})();
+})();
+</script>
+</body>
+</html>
